@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚙️ MTA Resource Builder — Smart AI</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+* {
+  font-family: 'Tajawal', sans-serif;
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top left, #071a18, #050d0f);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 25px;
+  border-bottom: 2px solid #00ffc3;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  box-shadow: 0 0 25px rgba(0,255,195,0.3);
+}
+header h1 {
+  color: #00ffc3;
+  font-size: 32px;
+  margin: 0;
+  text-shadow: 0 0 15px #00ffc3;
+}
+header p {
+  color: #bbb;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.container {
+  background: rgba(12,12,12,0.85);
+  margin-top: 40px;
+  border-radius: 20px;
+  padding: 35px;
+  width: 92%;
+  max-width: 1100px;
+  box-shadow: 0 0 40px rgba(0,255,200,0.15);
+  transition: all 0.4s ease;
+  transform: perspective(1000px) rotateX(2deg);
+}
+.container:hover {
+  transform: perspective(1000px) rotateX(0deg) scale(1.02);
+  box-shadow: 0 0 60px rgba(0,255,200,0.3);
+}
+
+label {
+  display: block;
+  color: #00ffc3;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #00ffc3;
+  background: #0b0b0b;
+  color: #00ff90;
+  font-family: monospace;
+  font-size: 14px;
+  margin-bottom: 18px;
+  transition: 0.3s;
+}
+textarea:focus, input:focus {
+  outline: none;
+  border-color: #00ffaa;
+  box-shadow: 0 0 15px rgba(0,255,200,0.25);
+}
+textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.code-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 25px;
+}
+
+button {
+  background: linear-gradient(90deg, #00ffc3, #00b3ff);
+  border: none;
+  color: #000;
+  font-weight: bold;
+  border-radius: 14px;
+  padding: 14px 25px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+  font-size: 16px;
+}
+button:hover {
+  background: linear-gradient(90deg, #00ffaa, #00d9ff);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,255,200,0.3);
+}
+
+/* شريط التحميل */
+.progress-container {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+  display: none;
+  height: 14px;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ffc3, #00b3ff);
+  transition: width 0.3s ease;
+}
+
+/* نتيجة التحميل */
+.result {
+  margin-top: 30px;
+  text-align: center;
+  display: none;
+}
+.result a {
+  display: inline-block;
+  background: #00ffc3;
+  color: #000;
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+.result a:hover {
+  background: #00ffaa;
+  transform: scale(1.1);
+}
+
+footer {
+  margin: 50px 0 20px;
+  text-align: center;
+  color: #00ffc3;
+  font-size: 14px;
+  opacity: 0.8;
+}
+footer span {
+  font-weight: bold;
+  text-shadow: 0 0 10px #00ffc3;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>⚙️ MTA Resource Builder</h1>
+  <p>حوّل أكواد الـ Client و Server إلى مود MTA جاهز بضغطة زر — الجيل الذكي 2025 🚀</p>
+</header>
+
+<div class="container">
+  <label>📦 اسم المود:</label>
+  <input id="resName" type="text" placeholder="اسم المود الخاص بك">
+
+  <label>✍️ اسم المطور:</label>
+  <input id="author" type="text" placeholder="اسمك أو فريقك">
+
+  <label>🧩 الإصدار:</label>
+  <input id="version" type="text" placeholder="اصدار المود الخاص بك">
+
+  <label>📜 الوصف:</label>
+  <input id="desc" type="text" placeholder="وصف المود الخاص بك">
+
+  <div class="code-boxes">
+    <div>
+      <label>💻 كود Client (اختياري):</label>
+      <textarea id="clientCode" placeholder="ضع كود العميل هنا..."></textarea>
+    </div>
+    <div>
+      <label>🧠 كود Server (اختياري):</label>
+      <textarea id="serverCode" placeholder="ضع كود السيرفر هنا..."></textarea>
+    </div>
+  </div>
+
+  <button id="generateBtn">🚀 توليد المود</button>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="result" id="resultBox">
+    <h3>✅ تم إنشاء المود بنجاح!</h3>
+    <a id="downloadLink" href="#" download>⬇️ تحميل المود</a>
+  </div>
+</div>
+
+<footer>
+  by <span>Mohamed</span>
+</footer>
+
+<script>
+const progressBar = document.getElementById("progressBar");
+const progressContainer = document.getElementById("progressContainer");
+const generateBtn = document.getElementById("generateBtn");
+
+generateBtn.addEventListener("click", async () => {
+  const name = document.getElementById("resName").value.trim();
+  const author = document.getElementById("author").value.trim() || "Unknown";
+  const version = document.getElementById("version").value.trim() || "1.0";
+  const desc = document.getElementById("desc").value.trim() || "Resource created by AI Builder";
+  const clientCode = document.getElementById("clientCode").value.trim();
+  const serverCode = document.getElementById("serverCode").value.trim();
+
+  if (!name) return alert("⚠️ الرجاء إدخال اسم المود على الأقل!");
+
+  progressContainer.style.display = "block";
+  progressBar.style.width = "0%";
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress = Math.min(progress + Math.random() * 10, 95);
+    progressBar.style.width = progress + "%";
+  }, 150);
+
+  const res = await fetch("/generate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ name, author, version, desc, clientCode, serverCode })
+  });
+
+  clearInterval(interval);
+  progressBar.style.width = "100%";
+
+  if (!res.ok) {
+    alert("حدث خطأ أثناء إنشاء المود!");
+    progressContainer.style.display = "none";
+    return;
+  }
+
+  const blob = await res.blob();
+  const url = window.URL.createObjectURL(blob);
+  document.getElementById("downloadLink").href = url;
+  document.getElementById("downloadLink").download = `${name}_MTA_Resource.zip`;
+  document.getElementById("resultBox").style.display = "block";
+  setTimeout(() => { progressContainer.style.display = "none"; }, 1000);
+});
+</script>
+</body>
+</html>
